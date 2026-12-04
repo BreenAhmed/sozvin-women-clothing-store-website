@@ -1,9 +1,11 @@
 <?php
 // Database configuration for Sozvin
-define('DB_HOST', 'localhost');     // Your MySQL host (usually localhost for XAMPP)
-define('DB_NAME', 'u100517965_sozvin');        // Your database name
-define('DB_USER', 'u100517965_sozvin');          // Your MySQL username (usually root for XAMPP)
-define('DB_PASS', 'Brezzo#0751');              // Your MySQL password (usually empty for XAMPP)
+// Credentials live in config/secrets.php, which is git-ignored. Copy config/secrets.example.php to create it.
+$secrets = is_file(__DIR__ . '/secrets.php') ? require __DIR__ . '/secrets.php' : [];
+define('DB_HOST', $secrets['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME', $secrets['DB_NAME'] ?? getenv('DB_NAME') ?: '');
+define('DB_USER', $secrets['DB_USER'] ?? getenv('DB_USER') ?: '');
+define('DB_PASS', $secrets['DB_PASS'] ?? getenv('DB_PASS') ?: '');
 define('DB_CHARSET', 'utf8mb4');
 define('DB_PORT', '3306');          // MySQL port (usually 3306)
 
